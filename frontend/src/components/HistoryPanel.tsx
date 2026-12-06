@@ -23,8 +23,8 @@ export default function HistoryPanel() {
         try {
             const response = await axios.get(`${API_BASE_URL}/api/history?limit=10`);
             setGenerations(response.data);
-        } catch (err: any) {
-            setError(err.message || 'Error cargando historial');
+        } catch (err: unknown) {
+            setError(err instanceof Error && err.message ? err.message : 'Error cargando historial');
         } finally {
             setLoading(false);
         }

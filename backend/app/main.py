@@ -6,7 +6,7 @@ from app.api import copy, config, products, history, images, export
 app = FastAPI(
     title="Mango Marketing AI",
     description="Sistema de automatización de marketing con IA",
-    version="1.0.0"
+    version="0.1.0"
 )
 
 # CORS middleware
@@ -30,7 +30,7 @@ app.include_router(export.router, prefix="/api", tags=["export"])
 async def root():
     return {
         "message": "Mango Marketing AI API",
-        "version": "1.0.0",
+        "version": "0.1.0",
         "status": "running",
         "endpoints": {
             "docs": "/docs",

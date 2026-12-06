@@ -39,7 +39,8 @@ cp .env.example .env
 
 # Editar .env con tus API keys
 # - POSTGRES_PASSWORD
-# - ENCRYPTION_KEY (32 caracteres)
+# - ENCRYPTION_KEY (obligatoria; genérala con:
+#   python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())")
 # - GOOGLE_API_KEY
 # - AZURE_OPENAI_ENDPOINT y AZURE_OPENAI_KEY
 # - GROQ_API_KEY
