@@ -1,6 +1,5 @@
 from pydantic_settings import BaseSettings
 from typing import Optional
-from cryptography.fernet import Fernet
 
 
 class Settings(BaseSettings):
@@ -11,8 +10,10 @@ class Settings(BaseSettings):
     # Database
     DATABASE_URL: str
     
-    # Security - Genera una key automática si no está configurada
-    ENCRYPTION_KEY: str = Fernet.generate_key().decode()
+    # Seguridad - obligatoria. Clave Fernet para cifrar las API keys guardadas.
+    # Genera una con:
+    # python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+    ENCRYPTION_KEY: str
     
     # Google AI
     GOOGLE_API_KEY: Optional[str] = None

@@ -25,8 +25,10 @@ Editar `.env` con tus credenciales:
 # PostgreSQL
 POSTGRES_PASSWORD=tu_password_seguro
 
-# Security (generar con: python -c "import secrets; print(secrets.token_urlsafe(32))")
-ENCRYPTION_KEY=tu_clave_de_32_caracteres_aqui
+# Security (obligatoria). Generar con:
+# python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+# No la cambies después de desplegar: las API keys guardadas dejarían de descifrarse.
+ENCRYPTION_KEY=tu_clave_fernet_generada
 
 # Google AI (Gemini + Imagen)
 GOOGLE_API_KEY=tu_google_api_key

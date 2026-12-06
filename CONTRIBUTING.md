@@ -1,73 +1,100 @@
-# Contributing to Mango Marketing AI
+# Cómo contribuir a Mango Marketing AI
 
-¡Gracias por tu interés en contribuir! 
+¡Gracias por tu interés en contribuir! Este proyecto está en una etapa temprana (v0.x), así que cualquier ayuda cuenta: reportes de bugs, documentación, pruebas o código.
 
-## 🚀 Cómo Contribuir
+## Antes de empezar
 
-### 1. Fork y Clone
+- Revisa los [issues abiertos](https://github.com/Mtn2025/mango-marketing-ai/issues) para ver si alguien ya está trabajando en lo mismo.
+- Para cambios grandes, abre primero un issue y platiquemos el enfoque.
+
+## Entorno de desarrollo
+
+Necesitas Python 3.11, Node.js 20 y PostgreSQL 15 (o Docker).
+
+### 1. Fork y clone
+
 ```bash
-git clone https://github.com/tu-usuario/mango-marketing-ai.git
+git clone https://github.com/<tu-usuario>/mango-marketing-ai.git
 cd mango-marketing-ai
 ```
 
-### 2. Crear Branch
+### 2. Variables de entorno
+
 ```bash
-git checkout -b feature/nueva-funcionalidad
+cp .env.example .env
 ```
 
-### 3. Desarrollo
-```bash
-# Install dependencies
-cd backend && pip install -r requirements.txt
-cd ../frontend && npm install
+`ENCRYPTION_KEY` es obligatoria. Genera una con:
 
-# Run tests
-pytest  # Backend
-npm test  # Frontend
+```bash
+python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 ```
 
-### 4. Commit
+### 3. Backend
+
 ```bash
-git add .
-git commit -m "feat: descripción del cambio"
+cd backend
+python -m venv venv
+source venv/bin/activate   # En Windows: venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
 ```
 
-### 5. Push y Pull Request
+### 4. Frontend
+
 ```bash
-git push origin feature/nueva-funcionalidad
+cd frontend
+npm ci
+npm run dev
 ```
 
-## 📝 Convenciones
+Con Docker, todo lo anterior se reemplaza con `docker compose up --build`. Más detalles en [SETUP.md](SETUP.md).
 
-### Commits
-Usamos [Conventional Commits](https://www.conventionalcommits.org/):
-- `feat:` Nueva funcionalidad
-- `fix:` Bug fix
-- `docs:` Documentación
-- `style:` Formateo
-- `refactor:` Refactorización
-- `test:` Tests
-- `chore:` Mantenimiento
+## Antes de abrir un Pull Request
 
-### Code Style
-- **Python**: PEP 8, usar `black` y `isort`
-- **TypeScript**: ESLint + Prettier
-- **Commits**: Mensajes en español
+Estas son las mismas verificaciones que corre el CI. Asegúrate de que pasen:
 
-## 🐛 Reporte de Bugs
+```bash
+# Frontend
+cd frontend
+npm run lint
+npm run build
 
-Usa GitHub Issues con:
-- Descripción clara
-- Pasos para reproducir
-- Comportamiento esperado vs actual
-- Screenshots si aplica
+# Backend
+cd backend
+python -m compileall -q app
+```
 
-## 💡 Feature Requests
+> El proyecto todavía no tiene pruebas automatizadas. Si agregas pruebas (`pytest` para el backend), ¡son muy bienvenidas!
 
-- Descripción detallada
-- Caso de uso
-- Beneficios esperados
+## Flujo de trabajo
 
-## ❓ Preguntas
+1. Crea una rama desde `main`: `git checkout -b feat/nombre-corto`
+2. Haz commits pequeños y descriptivos.
+3. Sube tu rama y abre un Pull Request llenando la plantilla.
 
-Abre un GitHub Discussion o contacta al equipo.
+### Mensajes de commit
+
+Usamos [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/), con mensajes en español:
+
+- `feat:` nueva funcionalidad
+- `fix:` corrección de un bug
+- `docs:` documentación
+- `refactor:` cambio de código sin cambiar el comportamiento
+- `test:` pruebas
+- `chore:` mantenimiento (dependencias, CI, configuración)
+
+### Estilo de código
+
+- **Python:** PEP 8.
+- **TypeScript/React:** la configuración de ESLint del repo (`frontend/.eslintrc.cjs`).
+
+## Reportar bugs y proponer mejoras
+
+Usa las [plantillas de issues](https://github.com/Mtn2025/mango-marketing-ai/issues/new/choose). Para bugs, incluye los pasos para reproducirlo, qué esperabas y qué pasó.
+
+**No publiques API keys ni datos sensibles** en issues, logs o capturas de pantalla.
+
+## Licencia
+
+Al contribuir, aceptas que tu código se publique bajo la [licencia MIT](LICENSE) del proyecto.

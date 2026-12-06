@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import axios from 'axios';
 import { useStore } from '../store/useStore';
 import { generateCopy } from '../services/api';
 
@@ -52,8 +53,12 @@ export default function CopyGenerator() {
             });
 
             setGeneratedCopy(response.copy_text);
-        } catch (err: any) {
-            setError(err.response?.data?.detail || err.message || 'Error generando copy');
+        } catch (err: unknown) {
+            if (axios.isAxiosError(err)) {
+                setError(err.response?.data?.detail || err.message || 'Error generando copy');
+            } else {
+                setError(err instanceof Error ? err.message : 'Error generando copy');
+            }
         } finally {
             setIsGenerating(false);
         }
